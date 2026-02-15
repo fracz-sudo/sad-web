@@ -29,8 +29,8 @@ export default function Navbar() {
     return (
         <nav
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-                    ? "bg-cream/90 shadow-sm backdrop-blur-md"
-                    : "bg-transparent"
+                ? "bg-cream/90 shadow-sm backdrop-blur-md"
+                : "bg-transparent"
                 }`}
             style={{ transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)" }}
         >
@@ -50,9 +50,9 @@ export default function Navbar() {
                 {/* Desktop Nav Links */}
                 <div className="hidden items-center gap-8 md:flex">
                     {[
-                        { href: "#eshop", label: "E-shop" },
-                        { href: "#pribeh", label: "Příběh" },
-                        { href: "#kontakt", label: "Kontakt" },
+                        { href: "/#eshop", label: "E-shop" },
+                        { href: "/pribeh", label: "Příběh" },
+                        { href: "/kontakt", label: "Kontakt" },
                     ].map((link) => (
                         <a
                             key={link.href}
@@ -68,8 +68,8 @@ export default function Navbar() {
                     <button
                         onClick={toggleCart}
                         className={`relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-300 ${isScrolled
-                                ? "bg-plum-100 text-plum-700 hover:bg-plum-200"
-                                : "bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
+                            ? "bg-plum-100 text-plum-700 hover:bg-plum-200"
+                            : "bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
                             } ${cartBounce ? "animate-bounce-subtle" : ""}`}
                         aria-label={`Košík – ${itemCount} položek`}
                     >
@@ -87,8 +87,8 @@ export default function Navbar() {
                     <button
                         onClick={toggleCart}
                         className={`relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-300 ${isScrolled
-                                ? "bg-plum-100 text-plum-700"
-                                : "bg-white/15 text-white backdrop-blur-sm"
+                            ? "bg-plum-100 text-plum-700"
+                            : "bg-white/15 text-white backdrop-blur-sm"
                             } ${cartBounce ? "animate-bounce-subtle" : ""}`}
                         aria-label={`Košík – ${itemCount} položek`}
                     >
@@ -103,8 +103,8 @@ export default function Navbar() {
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-colors duration-300 ${isScrolled
-                                ? "text-plum-800"
-                                : "text-white"
+                            ? "text-plum-800"
+                            : "text-white"
                             }`}
                         aria-label="Menu"
                     >
@@ -121,9 +121,9 @@ export default function Navbar() {
             {mobileMenuOpen && (
                 <div className="border-t border-plum-100/20 bg-cream/95 px-6 py-4 backdrop-blur-md md:hidden">
                     {[
-                        { href: "#eshop", label: "E-shop" },
-                        { href: "#pribeh", label: "Příběh" },
-                        { href: "#kontakt", label: "Kontakt" },
+                        { href: "/#eshop", label: "E-shop" },
+                        { href: "/pribeh", label: "Příběh" },
+                        { href: "/kontakt", label: "Kontakt" },
                     ].map((link) => (
                         <a
                             key={link.href}

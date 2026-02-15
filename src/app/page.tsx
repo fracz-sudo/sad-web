@@ -27,15 +27,8 @@ export default function Home() {
       </section>
 
       {/* Product Grid (E-shop) */}
-      <ProductGrid />
-
-      {/* Placeholder for Our Story */}
-      <section id="pribeh" className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-garlic-200 bg-garlic-50 p-12 text-center">
-          <p className="font-serif text-2xl text-garlic-600">
-            Náš příběh — již brzy
-          </p>
-        </div>
+      <section id="eshop" className="scroll-mt-24">
+        <ProductGrid />
       </section>
     </>
   );

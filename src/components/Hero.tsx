@@ -46,8 +46,8 @@ export default function Hero() {
             <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-6 pb-16 sm:px-12 md:px-20 lg:px-28 lg:pb-24">
                 <div
                     className={`max-w-2xl transition-all duration-1000 ${isVisible
-                            ? "translate-y-0 opacity-100"
-                            : "translate-y-8 opacity-0"
+                        ? "translate-y-0 opacity-100"
+                        : "translate-y-8 opacity-0"
                         }`}
                     style={{
                         transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
@@ -73,8 +73,8 @@ export default function Hero() {
                     {/* Subtitle */}
                     <p
                         className={`mt-6 max-w-lg text-lg leading-relaxed text-white/85 sm:text-xl transition-all duration-1000 delay-200 ${isVisible
-                                ? "translate-y-0 opacity-100"
-                                : "translate-y-6 opacity-0"
+                            ? "translate-y-0 opacity-100"
+                            : "translate-y-6 opacity-0"
                             }`}
                         style={{
                             transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
@@ -87,8 +87,8 @@ export default function Hero() {
                     {/* CTA Buttons – min 44×44px touch targets */}
                     <div
                         className={`mt-10 flex flex-col gap-4 sm:flex-row sm:gap-5 transition-all duration-1000 delay-400 ${isVisible
-                                ? "translate-y-0 opacity-100"
-                                : "translate-y-6 opacity-0"
+                            ? "translate-y-0 opacity-100"
+                            : "translate-y-6 opacity-0"
                             }`}
                         style={{
                             transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
@@ -96,7 +96,7 @@ export default function Hero() {
                     >
                         {/* Primary CTA */}
                         <a
-                            href="#eshop"
+                            href="/#eshop"
                             className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-plum-500 px-8 py-3.5 text-base font-semibold text-white shadow-lg transition-all duration-300 hover:bg-plum-400 hover:shadow-xl active:scale-[0.97]"
                             style={{
                                 transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
@@ -109,7 +109,7 @@ export default function Hero() {
 
                         {/* Secondary CTA – Ghost/Outline */}
                         <a
-                            href="#pribeh"
+                            href="/pribeh"
                             className="inline-flex min-h-[52px] items-center justify-center rounded-xl border-2 border-white/30 px-8 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/60 hover:bg-white/10 active:scale-[0.97]"
                             style={{
                                 transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
