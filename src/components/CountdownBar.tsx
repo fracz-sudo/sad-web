@@ -1,0 +1,173 @@
+"use client";
+
+import { useEffect, useState, useCallback } from "react";
+
+interface CountdownBarProps {
+    /** ISO date string for the target date, e.g. "2026-06-15T08:00:00" */
+    targetDate: string;
+    /** Display label, e.g. "Samosběr jahod" */
+    label: string;
+    /** Color variant – controls accent colors */
+    variant: "strawberry" | "garlic";
+    /** Text shown when countdown reaches zero */
+    activeText?: string;
+    /** Emoji/icon for the bar */
+    icon?: string;
+}
+
+interface TimeLeft {
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+}
+
+function calculateTimeLeft(targetDate: string): TimeLeft | null {
+    const diff = new Date(targetDate).getTime() - Date.now();
+    if (diff <= 0) return null;
+
+    return {
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+    };
+}
+
+export default function CountdownBar({
+    targetDate,
+    label,
+    variant,
+    activeText = "Samosběr právě probíhá!",
+    icon,
+}: CountdownBarProps) {
+    const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(() =>
+        calculateTimeLeft(targetDate)
+    );
+    const [isActive, setIsActive] = useState(false);
+
+    const tick = useCallback(() => {
+        const remaining = calculateTimeLeft(targetDate);
+        if (remaining === null) {
+            setIsActive(true);
+            setTimeLeft(null);
+        } else {
+            setTimeLeft(remaining);
+        }
+    }, [targetDate]);
+
+    useEffect(() => {
+        tick();
+        const interval = setInterval(tick, 1000);
+        return () => clearInterval(interval);
+    }, [tick]);
+
+    // Variant styles
+    const styles = {
+        strawberry: {
+            bg: "bg-strawberry-50",
+            border: "border-strawberry-200",
+            accent: "text-strawberry-600",
+            label: "text-strawberry-500",
+            badge: "bg-strawberry-500 text-white",
+            numberBg: "bg-strawberry-100",
+            activeBg: "bg-harvest-500",
+            activeText: "text-white",
+            defaultIcon: "🍓",
+        },
+        garlic: {
+            bg: "bg-garlic-50",
+            border: "border-garlic-300",
+            accent: "text-garlic-600",
+            label: "text-garlic-600",
+            badge: "bg-garlic-500 text-white",
+            numberBg: "bg-garlic-100",
+            activeBg: "bg-harvest-500",
+            activeText: "text-white",
+            defaultIcon: "🧄",
+        },
+    };
+
+    const s = styles[variant];
+    const displayIcon = icon || s.defaultIcon;
+
+    // Active state – harvest is on!
+    if (isActive) {
+        return (
+            <div
+                className={`${s.activeBg} ${s.activeText} rounded-2xl px-6 py-5 shadow-md transition-all duration-700`}
+                style={{
+                    transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
+                }}
+            >
+                <div className="flex items-center justify-center gap-3 sm:justify-start">
+                    <span className="text-2xl" role="img" aria-label={label}>
+                        {displayIcon}
+                    </span>
+                    <span className="text-lg font-semibold sm:text-xl">{activeText}</span>
+                    <span className="ml-auto hidden rounded-full bg-white/20 px-3 py-1 text-sm font-medium backdrop-blur-sm sm:inline-block">
+                        🟢 Otevřeno
+                    </span>
+                </div>
+            </div>
+        );
+    }
+
+    // Countdown state
+    return (
+        <div
+            className={`${s.bg} ${s.border} rounded-2xl border px-5 py-4 shadow-sm transition-all duration-500 sm:px-6 sm:py-5`}
+            style={{
+                transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
+            }}
+        >
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+                {/* Label */}
+                <div className="flex items-center gap-3">
+                    <span className="text-2xl" role="img" aria-label={label}>
+                        {displayIcon}
+                    </span>
+                    <span className={`${s.label} text-base font-semibold sm:text-lg`}>
+                        {label}
+                    </span>
+                </div>
+
+                {/* Countdown numbers */}
+                {timeLeft && (
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <CountdownUnit value={timeLeft.days} unit="dní" bgClass={s.numberBg} accentClass={s.accent} />
+                        <span className={`${s.accent} text-lg font-light opacity-40`}>:</span>
+                        <CountdownUnit value={timeLeft.hours} unit="hod" bgClass={s.numberBg} accentClass={s.accent} />
+                        <span className={`${s.accent} text-lg font-light opacity-40`}>:</span>
+                        <CountdownUnit value={timeLeft.minutes} unit="min" bgClass={s.numberBg} accentClass={s.accent} />
+                        <span className={`${s.accent} text-lg font-light opacity-40`}>:</span>
+                        <CountdownUnit value={timeLeft.seconds} unit="sek" bgClass={s.numberBg} accentClass={s.accent} />
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
+
+function CountdownUnit({
+    value,
+    unit,
+    bgClass,
+    accentClass,
+}: {
+    value: number;
+    unit: string;
+    bgClass: string;
+    accentClass: string;
+}) {
+    return (
+        <div className={`${bgClass} flex flex-col items-center rounded-lg px-3 py-2 min-w-[52px]`}>
+            <span className={`${accentClass} text-xl font-bold tabular-nums leading-none sm:text-2xl`}>
+                {String(value).padStart(2, "0")}
+            </span>
+            <span className={`${accentClass} mt-1 text-[10px] uppercase tracking-widest opacity-60`}>
+                {unit}
+            </span>
+        </div>
+    );
+}
