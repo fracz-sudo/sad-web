@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import CountdownBar from "@/components/CountdownBar";
+import ProductGrid from "@/components/shop/ProductGrid";
 
 export default function Home() {
   return (
@@ -25,14 +26,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Placeholder for Product Teaser */}
-      <section id="eshop" className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-plum-100 bg-plum-50/50 p-12 text-center">
-          <p className="font-serif text-2xl text-plum-400">
-            E-shop — již brzy
-          </p>
-        </div>
-      </section>
+      {/* Product Grid (E-shop) */}
+      <ProductGrid />
 
       {/* Placeholder for Our Story */}
       <section id="pribeh" className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
