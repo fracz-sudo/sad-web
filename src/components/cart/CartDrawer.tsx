@@ -41,8 +41,8 @@ export default function CartDrawer() {
             {/* Backdrop */}
             <div
                 className={`fixed inset-0 z-[60] bg-plum-950/40 backdrop-blur-sm transition-opacity duration-500 ${isOpen
-                        ? "pointer-events-auto opacity-100"
-                        : "pointer-events-none opacity-0"
+                    ? "pointer-events-auto opacity-100"
+                    : "pointer-events-none opacity-0"
                     }`}
                 style={{ transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)" }}
                 onClick={closeCart}
@@ -178,7 +178,9 @@ export default function CartDrawer() {
                         </p>
 
                         {/* Checkout CTA */}
-                        <button
+                        <a
+                            href="/checkout"
+                            onClick={closeCart}
                             className="flex min-h-[52px] w-full items-center justify-center rounded-xl bg-plum-700 px-6 py-3.5 text-base font-bold text-white shadow-lg transition-all duration-300 hover:bg-plum-600 hover:shadow-xl active:scale-[0.97]"
                             style={{
                                 transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
@@ -187,7 +189,7 @@ export default function CartDrawer() {
                             }}
                         >
                             Pokračovat k objednávce
-                        </button>
+                        </a>
                     </div>
                 )}
             </aside>

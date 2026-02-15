@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import { CartProvider } from "@/context/CartContext";
+import { OrderProvider } from "@/context/OrderContext";
 import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/cart/CartDrawer";
 import CartToast from "@/components/cart/CartToast";
@@ -36,10 +37,12 @@ export default function RootLayout({
         className={`${playfair.variable} ${inter.variable} font-sans antialiased`}
       >
         <CartProvider>
-          <Navbar />
-          {children}
-          <CartDrawer />
-          <CartToast />
+          <OrderProvider>
+            <Navbar />
+            {children}
+            <CartDrawer />
+            <CartToast />
+          </OrderProvider>
         </CartProvider>
       </body>
     </html>

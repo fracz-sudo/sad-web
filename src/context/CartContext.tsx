@@ -5,8 +5,13 @@ import {
     useContext,
     useState,
     useCallback,
+    useEffect,
     type ReactNode,
 } from "react";
+
+/* ─── Constants ─── */
+
+const CART_STORAGE_KEY = "svestkovy-sad-cart";
 
 /* ─── Types ─── */
 
@@ -22,6 +27,8 @@ export interface CartItem {
 interface CartContextValue {
     items: CartItem[];
     isOpen: boolean;
+    /** True once client-side hydration is complete and localStorage loaded */
+    isMounted: boolean;
     /** Total number of items in cart */
     itemCount: number;
     /** Total price in CZK */
@@ -40,12 +47,52 @@ interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+/* ─── localStorage helpers ─── */
+
+function loadCartFromStorage(): CartItem[] {
+    try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+        return [];
+    } catch {
+        return [];
+    }
+}
+
+function saveCartToStorage(items: CartItem[]) {
+    try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    } catch {
+        // Storage full or unavailable – silently ignore
+    }
+}
+
 /* ─── Provider ─── */
 
 export function CartProvider({ children }: { children: ReactNode }) {
+    // Start empty during SSR – load from localStorage after mount
     const [items, setItems] = useState<CartItem[]>([]);
+    const [isMounted, setIsMounted] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const [lastAdded, setLastAdded] = useState<CartItem | null>(null);
+
+    // Hydrate from localStorage on first client mount
+    useEffect(() => {
+        const stored = loadCartFromStorage();
+        if (stored.length > 0) {
+            setItems(stored);
+        }
+        setIsMounted(true);
+    }, []);
+
+    // Persist to localStorage whenever items change (skip initial SSR render)
+    useEffect(() => {
+        if (isMounted) {
+            saveCartToStorage(items);
+        }
+    }, [items, isMounted]);
 
     const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
     const totalPrice = items.reduce(
@@ -98,6 +145,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             value={{
                 items,
                 isOpen,
+                isMounted,
                 itemCount,
                 totalPrice,
                 lastAdded,

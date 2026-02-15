@@ -41,9 +41,9 @@ export default function CountdownBar({
     activeText = "Samosběr právě probíhá!",
     icon,
 }: CountdownBarProps) {
-    const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(() =>
-        calculateTimeLeft(targetDate)
-    );
+    // Start with null – no time calculation during SSR to avoid hydration mismatch
+    const [mounted, setMounted] = useState(false);
+    const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
     const [isActive, setIsActive] = useState(false);
 
     const tick = useCallback(() => {
@@ -56,7 +56,9 @@ export default function CountdownBar({
         }
     }, [targetDate]);
 
+    // Only start ticking after component mounts on the client
     useEffect(() => {
+        setMounted(true);
         tick();
         const interval = setInterval(tick, 1000);
         return () => clearInterval(interval);
@@ -133,7 +135,18 @@ export default function CountdownBar({
                 </div>
 
                 {/* Countdown numbers */}
-                {timeLeft && (
+                {!mounted ? (
+                    /* SSR skeleton – static placeholder, no time-dependent values */
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <CountdownUnit value={null} unit="dní" bgClass={s.numberBg} accentClass={s.accent} />
+                        <span className={`${s.accent} text-lg font-light opacity-40`}>:</span>
+                        <CountdownUnit value={null} unit="hod" bgClass={s.numberBg} accentClass={s.accent} />
+                        <span className={`${s.accent} text-lg font-light opacity-40`}>:</span>
+                        <CountdownUnit value={null} unit="min" bgClass={s.numberBg} accentClass={s.accent} />
+                        <span className={`${s.accent} text-lg font-light opacity-40`}>:</span>
+                        <CountdownUnit value={null} unit="sek" bgClass={s.numberBg} accentClass={s.accent} />
+                    </div>
+                ) : timeLeft && (
                     <div className="flex items-center gap-2 sm:gap-3">
                         <CountdownUnit value={timeLeft.days} unit="dní" bgClass={s.numberBg} accentClass={s.accent} />
                         <span className={`${s.accent} text-lg font-light opacity-40`}>:</span>
@@ -155,7 +168,7 @@ function CountdownUnit({
     bgClass,
     accentClass,
 }: {
-    value: number;
+    value: number | null;
     unit: string;
     bgClass: string;
     accentClass: string;
@@ -163,7 +176,9 @@ function CountdownUnit({
     return (
         <div className={`${bgClass} flex flex-col items-center rounded-lg px-3 py-2 min-w-[52px]`}>
             <span className={`${accentClass} text-xl font-bold tabular-nums leading-none sm:text-2xl`}>
-                {String(value).padStart(2, "0")}
+                {value !== null ? String(value).padStart(2, "0") : (
+                    <span className="inline-block h-6 w-8 animate-pulse rounded bg-current opacity-10" />
+                )}
             </span>
             <span className={`${accentClass} mt-1 text-[10px] uppercase tracking-widest opacity-60`}>
                 {unit}
