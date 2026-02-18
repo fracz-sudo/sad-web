@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ShoppingCart, Cherry, Apple, Grape, Citrus, Droplets } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import type { Product } from "@/data/products";
@@ -43,20 +44,32 @@ export default function ProductCard({ product }: ProductCardProps) {
     return (
         <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-plum-100/60 bg-white shadow-sm transition-all duration-500 hover:shadow-md hover:-translate-y-0.5">
             {/* ─── Placeholder Image Block ─── */}
+            {/* ─── Image Block ─── */}
             <div
                 className={`relative flex h-52 items-center justify-center overflow-hidden ${product.accentBg} sm:h-56`}
             >
-                {/* Grain overlay for material authenticity */}
-                <div
-                    className="absolute inset-0 opacity-[0.06] mix-blend-overlay"
-                    style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-                    }}
-                />
-                <IconComponent
-                    className={`h-16 w-16 ${product.accentText} opacity-80 transition-transform duration-500 group-hover:scale-110`}
-                    strokeWidth={1.2}
-                />
+                {product.image ? (
+                    <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                ) : (
+                    <>
+                        {/* Grain overlay for material authenticity */}
+                        <div
+                            className="absolute inset-0 opacity-[0.06] mix-blend-overlay"
+                            style={{
+                                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+                            }}
+                        />
+                        <IconComponent
+                            className={`h-16 w-16 ${product.accentText} opacity-80 transition-transform duration-500 group-hover:scale-110`}
+                            strokeWidth={1.2}
+                        />
+                    </>
+                )}
             </div>
 
             {/* ─── Card Body ─── */}
@@ -88,8 +101,8 @@ export default function ProductCard({ product }: ProductCardProps) {
                                 key={variant.id}
                                 onClick={() => setSelectedVariantIndex(idx)}
                                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-300 ${idx === selectedVariantIndex
-                                        ? "bg-plum-900 text-white shadow-sm"
-                                        : "bg-plum-50 text-plum-600 hover:bg-plum-100"
+                                    ? "bg-plum-900 text-white shadow-sm"
+                                    : "bg-plum-50 text-plum-600 hover:bg-plum-100"
                                     }`}
                                 style={{
                                     transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
@@ -111,8 +124,8 @@ export default function ProductCard({ product }: ProductCardProps) {
                         onClick={handleAddToCart}
                         disabled={justAdded}
                         className={`flex min-h-[48px] items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-300 active:scale-[0.96] ${justAdded
-                                ? "bg-harvest-500 text-white"
-                                : "bg-plum-700 text-white shadow-md hover:bg-plum-600 hover:shadow-lg"
+                            ? "bg-harvest-500 text-white"
+                            : "bg-plum-700 text-white shadow-md hover:bg-plum-600 hover:shadow-lg"
                             }`}
                         style={{
                             transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",

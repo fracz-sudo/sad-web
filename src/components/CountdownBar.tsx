@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import Image from "next/image";
 
 interface CountdownBarProps {
     /** ISO date string for the target date, e.g. "2026-06-15T08:00:00" */
@@ -11,7 +12,7 @@ interface CountdownBarProps {
     variant: "strawberry" | "garlic";
     /** Text shown when countdown reaches zero */
     activeText?: string;
-    /** Emoji/icon for the bar */
+    /** Emoji/icon for the bar - DEPRECATED in favor of automatic image selection */
     icon?: string;
 }
 
@@ -75,7 +76,7 @@ export default function CountdownBar({
             numberBg: "bg-strawberry-100",
             activeBg: "bg-harvest-500",
             activeText: "text-white",
-            defaultIcon: "🍓",
+            iconSrc: "/assets/icons/jahoda.png",
         },
         garlic: {
             bg: "bg-garlic-50",
@@ -86,12 +87,22 @@ export default function CountdownBar({
             numberBg: "bg-garlic-100",
             activeBg: "bg-harvest-500",
             activeText: "text-white",
-            defaultIcon: "🧄",
+            iconSrc: "/assets/icons/cesnek.png",
         },
     };
 
     const s = styles[variant];
-    const displayIcon = icon || s.defaultIcon;
+
+    // Icon component helper
+    const IconComponent = () => (
+        <Image
+            src={s.iconSrc}
+            alt={label}
+            width={40}
+            height={40}
+            className="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-sm"
+        />
+    );
 
     // Active state – harvest is on!
     if (isActive) {
@@ -103,9 +114,7 @@ export default function CountdownBar({
                 }}
             >
                 <div className="flex items-center justify-center gap-3 sm:justify-start">
-                    <span className="text-2xl" role="img" aria-label={label}>
-                        {displayIcon}
-                    </span>
+                    <IconComponent />
                     <span className="text-lg font-semibold sm:text-xl">{activeText}</span>
                     <span className="ml-auto hidden rounded-full bg-white/20 px-3 py-1 text-sm font-medium backdrop-blur-sm sm:inline-block">
                         🟢 Otevřeno
@@ -126,9 +135,7 @@ export default function CountdownBar({
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
                 {/* Label */}
                 <div className="flex items-center gap-3">
-                    <span className="text-2xl" role="img" aria-label={label}>
-                        {displayIcon}
-                    </span>
+                    <IconComponent />
                     <span className={`${s.label} text-base font-semibold sm:text-lg`}>
                         {label}
                     </span>

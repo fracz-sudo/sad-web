@@ -3,12 +3,17 @@
 import { ShoppingBag, Trees, Menu, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
     const { itemCount, toggleCart } = useCart();
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [cartBounce, setCartBounce] = useState(false);
+    const pathname = usePathname();
+
+    // Pages that need dark navbar text by default (no hero image)
+    const isDarkHeader = pathname.startsWith("/blog") || pathname === "/kontakt";
 
     // Track scroll for backdrop change
     useEffect(() => {
@@ -38,7 +43,7 @@ export default function Navbar() {
                 {/* Logo */}
                 <a
                     href="/"
-                    className={`flex items-center gap-2.5 transition-colors duration-300 ${isScrolled ? "text-plum-900" : "text-white"
+                    className={`flex items-center gap-2.5 transition-colors duration-300 ${isScrolled || isDarkHeader ? "text-plum-900" : "text-white"
                         }`}
                 >
                     <Trees className="h-6 w-6" />
@@ -51,13 +56,14 @@ export default function Navbar() {
                 <div className="hidden items-center gap-8 md:flex">
                     {[
                         { href: "/#eshop", label: "E-shop" },
-                        { href: "/pribeh", label: "Příběh" },
+                        { href: "/o-sadu", label: "O sadu" },
+                        { href: "/blog", label: "Blog" },
                         { href: "/kontakt", label: "Kontakt" },
                     ].map((link) => (
                         <a
                             key={link.href}
                             href={link.href}
-                            className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:opacity-80 ${isScrolled ? "text-plum-800" : "text-white/90"
+                            className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:opacity-80 ${isScrolled || isDarkHeader ? "text-plum-800" : "text-white/90"
                                 }`}
                         >
                             {link.label}
@@ -67,7 +73,7 @@ export default function Navbar() {
                     {/* Cart Button */}
                     <button
                         onClick={toggleCart}
-                        className={`relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-300 ${isScrolled
+                        className={`relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-300 ${isScrolled || isDarkHeader
                             ? "bg-plum-100 text-plum-700 hover:bg-plum-200"
                             : "bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
                             } ${cartBounce ? "animate-bounce-subtle" : ""}`}
@@ -86,7 +92,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-3 md:hidden">
                     <button
                         onClick={toggleCart}
-                        className={`relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-300 ${isScrolled
+                        className={`relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-300 ${isScrolled || isDarkHeader
                             ? "bg-plum-100 text-plum-700"
                             : "bg-white/15 text-white backdrop-blur-sm"
                             } ${cartBounce ? "animate-bounce-subtle" : ""}`}
@@ -102,7 +108,7 @@ export default function Navbar() {
 
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-colors duration-300 ${isScrolled
+                        className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-colors duration-300 ${isScrolled || isDarkHeader
                             ? "text-plum-800"
                             : "text-white"
                             }`}
@@ -122,7 +128,8 @@ export default function Navbar() {
                 <div className="border-t border-plum-100/20 bg-cream/95 px-6 py-4 backdrop-blur-md md:hidden">
                     {[
                         { href: "/#eshop", label: "E-shop" },
-                        { href: "/pribeh", label: "Příběh" },
+                        { href: "/o-sadu", label: "O sadu" },
+                        { href: "/blog", label: "Blog" },
                         { href: "/kontakt", label: "Kontakt" },
                     ].map((link) => (
                         <a

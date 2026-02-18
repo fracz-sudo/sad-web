@@ -11,6 +11,8 @@ export interface Product {
     description: string;
     /** Lucide icon name for the placeholder card */
     iconName: "cherry" | "apple" | "grape" | "citrus" | "droplets";
+    /** Optional image path */
+    image?: string;
     /** OKLCH accent color class for the placeholder image block */
     accentBg: string;
     accentText: string;
@@ -26,6 +28,7 @@ export const products: Product[] = [
         description:
             "Tradiční domácí povidla ze švestek z našeho sadu. Bez přidaného cukru, jen čistá chuť ovoce.",
         iconName: "cherry",
+        image: "/assets/products/povidla-final.png",
         accentBg: "bg-plum-600",
         accentText: "text-plum-100",
         variants: [
@@ -58,6 +61,7 @@ export const products: Product[] = [
         description:
             "Jemně sušené hrušky s přirozenou sladkostí. Ideální do müsli nebo jako zdravá pochoutka.",
         iconName: "citrus",
+        image: "/assets/products/hrusky2.png",
         accentBg: "bg-garlic-400",
         accentText: "text-garlic-600",
         variants: [
